@@ -62,6 +62,8 @@ namespace Freya {
 			q.ToAngleAxis( out float angDeg, out Vector3 axis );
 			return axis * ( angDeg * Mathf.Deg2Rad );
 		}
+		/// <summary>The unsigned angle this quaternion rotates by</summary>
+		[MethodImpl( INLINE )] public static float UnsignedAngle( this Quaternion q ) => 2 * MathF.Acos( q.w.ClampNeg1to1() );
 
 		#endregion
 

@@ -93,9 +93,10 @@ namespace Freya {
 		public quatUnit Inverse => Conj;
 		public quat Exp() => quat.exp( this );
 		public quatPure Ln() => quat.ln( this, out _ );
-		public quatPure Ln( out float theta ) => quat.ln( this, out theta );
+		public quatPure Ln( out float angleS3 ) => quat.ln( this, out angleS3 );
 		public quatUnit pow( float t ) => quat.pow( this, t );
 		public float3 Rotate( float3 v ) => quat.rotate( this, v );
+		public float3 AsRotationVector => (float3)Ln() * 2;
 
 		/// <summary>Rotates 180° around the extrinsic pre-rotation X axis, sometimes this is interpreted as a world space rotation, as opposed to rotating around its own axes</summary>
 		[MethodImpl( MethodImplOptions.AggressiveInlining )] public quatUnit rotate180AroundExtrX() => new(w, -z, y, -x);
@@ -147,6 +148,13 @@ namespace Freya {
 		public static quatUnit operator *( quatUnit q, quatUnit p ) => new(p.Im * q.w + q.Im * p.w + quat.cross( q.Im, p.Im ), q.w * p.w - quat.dot( q.Im, p.Im ));
 		public static quat operator *( quatUnit q, quatPure p ) => new(p.Im * q.w + quat.cross( q.Im, p.Im ), -quat.dot( q.Im, p.Im ));
 		public static quat operator *( quatPure q, quatUnit p ) => new(q.Im * p.w + quat.cross( q.Im, p.Im ), -quat.dot( q.Im, p.Im ));
+
+		public override string ToString() => $"({x:0.00}, {y:0.00}, {z:0.00}, {w:0.00})";
+
+		public string ToStringRotationVector() {
+			float3 v = AsRotationVector;
+			return $"({v.x:0.00}, {v.y:0.00}, {v.z:0.00})";
+		}
 
 
 	}
