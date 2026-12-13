@@ -27,6 +27,9 @@ namespace Freya {
 		/// <summary>The quaternion rotation representation of a rotation vector, where the magnitude is the rotation angle in radians, and the direction is the axis</summary>
 		public static quatUnit FromRotationVector( float3 v ) => exp( v.x / 2, v.y / 2, v.z / 2 );
 
+		/// <summary>Converts the quaternion to a rotation vector, where the magnitude is the rotation angle in radians, and the direction is the axis</summary>
+		public static float3 ToRotationVector( quatUnit q ) => (float3)q.Ln() * 2;
+
 		/// <summary>A 180 degree rotation around the specified axis. Assumes axis is already normalized</summary>
 		public static quatUnit RotationBy180Around( float3 axis ) => new(axis.x, axis.y, axis.z, 0);
 
