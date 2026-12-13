@@ -1376,6 +1376,9 @@ namespace Freya {
 		}
 
 		/// <summary>Returns the shortest angle between the two input angles, in radians</summary>
+		[MethodImpl( INLINE )] public static float WrapAngleToPlusMinus180( float x ) => Mod( x - 180f, 360 ) - 180f;
+
+		/// <summary>Returns the shortest angle between the two input angles, in radians</summary>
 		[MethodImpl( INLINE )] public static float DeltaAngle( float a, float b ) => ( b - a + PI ).Repeat( TAU ) - PI;
 
 		/// <summary>Given an angle between a and b, returns its normalized location in that range, as a t-value (interpolant) from 0 to 1</summary>
