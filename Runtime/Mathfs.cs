@@ -287,9 +287,9 @@ namespace Freya {
 			const double SINCRCP_P_C2 = 1 / 6.0;
 			const double SINCRCP_P_C4 = 7 / 360.0;
 			double x2 = x * x; // approximate the singularity w. a polynomial
-				double x4 = x2 * x2;
-				return 1 + SINCRCP_P_C2 * x2 + SINCRCP_P_C4 * x4;
-			}
+			double x4 = x2 * x2;
+			return 1 + SINCRCP_P_C2 * x2 + SINCRCP_P_C4 * x4;
+		}
 
 		/// <inheritdoc cref="SincRcp(float)"/>
 		public static double SincRcp( double x ) {
