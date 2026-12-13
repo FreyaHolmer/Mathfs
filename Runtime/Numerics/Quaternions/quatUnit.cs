@@ -89,7 +89,7 @@ namespace Freya {
 				}
 			}
 		}
-		public readonly quatUnit Conj => new(-x, -y, -z, w );
+		public readonly quatUnit Conj => new(-x, -y, -z, w);
 		public readonly quatUnit Inverse => Conj;
 		public readonly quat Exp() => quat.exp( this );
 		public readonly quatPure Ln() => quat.ln( this, out _ );
