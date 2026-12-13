@@ -9,10 +9,24 @@ namespace Freya {
 	public partial struct quat {
 		const MethodImplOptions INLINE = MethodImplOptions.AggressiveInlining;
 
+		// Basis quaternions
 		public static readonly quatUnit i = new(1, 0, 0, 0);
 		public static readonly quatUnit j = new(0, 1, 0, 0);
 		public static readonly quatUnit k = new(0, 0, 1, 0);
 		public static readonly quatUnit identity = new(0, 0, 0, 1);
+
+		// Simple 180 degree rotations
+		public static readonly quatUnit X_180 = new(1, 0, 0, 0); // i
+		public static readonly quatUnit Y_180 = new(0, 1, 0, 0); // j
+		public static readonly quatUnit Z_180 = new(0, 0, 1, 0); // k
+
+		// Simple 90 degree rotations
+		public static readonly quatUnit X_90 = new(0, 0, 0, Mathfs.RSQRT2) { [0] = Mathfs.RSQRT2 };
+		public static readonly quatUnit Y_90 = new(0, 0, 0, Mathfs.RSQRT2) { [1] = Mathfs.RSQRT2 };
+		public static readonly quatUnit Z_90 = new(0, 0, 0, Mathfs.RSQRT2) { [2] = Mathfs.RSQRT2 };
+		public static readonly quatUnit X_neg90 = new(0, 0, 0, Mathfs.RSQRT2) { [0] = -Mathfs.RSQRT2 };
+		public static readonly quatUnit Y_neg90 = new(0, 0, 0, Mathfs.RSQRT2) { [1] = -Mathfs.RSQRT2 };
+		public static readonly quatUnit Z_neg90 = new(0, 0, 0, Mathfs.RSQRT2) { [2] = -Mathfs.RSQRT2 };
 
 		public static readonly quatUnit[] basis = {
 			new(1, 0, 0, 0),
