@@ -56,6 +56,10 @@ namespace Freya {
 		/// <param name="q">The quaternion to get the components of</param>
 		[MethodImpl( INLINE )] public static Vector4 ToVector4( this Quaternion q ) => new Vector4( q.x, q.y, q.z, q.w );
 
+		/// <summary>Extracts the quaternion components into a float4</summary>
+		/// <param name="q">The quaternion to get the components of</param>
+		[MethodImpl( INLINE )] public static float4 ToFloat4( this Quaternion q ) => new float4( q.x, q.y, q.z, q.w );
+
 		/// <summary>Converts to a rotation vector (axis-angle where the angle is embedded in the magnitude, in radians)</summary>
 		/// <param name="q">The quaternion to get the rotation vector of</param>
 		[MethodImpl( INLINE )] public static Vector3 ToRotationVector( this Quaternion q ) {
