@@ -1,16 +1,17 @@
 ﻿// by Freya Holmér (https://github.com/FreyaHolmer/Mathfs)
 
 using System;
+using System.Runtime.InteropServices;
 using UnityEngine.Assertions;
 
 namespace Freya {
 
 	/// <summary>The Möbius Transformation as an equation of the form f(x) = (ax+b)/(cx+d)</summary>
-	[Serializable] public struct MobiusTf {
+	[Serializable] [StructLayout( LayoutKind.Sequential )] public struct MobiusTf {
 
 		public float a, b, c, d;
 
-		public static readonly MobiusTf identity = new MobiusTf( 1, 1, 0, 0 );
+		public static readonly MobiusTf identity = new MobiusTf( 1, 0, 0, 1 );
 		public bool IsIdentity => b == 0 && c == 0 && a == d;
 
 		float Determinant => a * d - b * c;
@@ -23,8 +24,10 @@ namespace Freya {
 			this.b = b;
 			this.c = c;
 			this.d = d;
-			Assert.IsTrue( IsValid );
+			Assert.IsTrue( IsValid, $"Invalid mobius: {this} (has a determinant of 0)" );
 		}
+
+		public override string ToString() => $"( {a}x + {b} )/( {c}x + {d} )";
 
 		/// <summary>Evaluates the nth derivative of the mobius transform</summary>
 		/// <param name="x">The parameter value to evaluate at</param>
@@ -41,6 +44,8 @@ namespace Freya {
 					return scale * ( num / D.pow( n + 1 ) );
 			}
 		}
+
+		public float evalInv( float y ) => ( d * y - b ) / ( -c * y + a );
 
 		/// <summary>Evaluates the definite integral from x0 to x1</summary>
 		public float integrate( float x0, float x1 ) {
