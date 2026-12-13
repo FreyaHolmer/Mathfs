@@ -8,7 +8,6 @@ namespace Freya {
 
 	public static class EnumerationExtensions {
 
-
 		/// <summary>Enumerates each item pair as tuples</summary>
 		/// <param name="items">The items to enumerate</param>
 		/// <param name="cyclic">Whether to include a last pair formed by the last element and the first element</param>
@@ -17,21 +16,26 @@ namespace Freya {
 		/// <li><c>[(a,b),(b,c),(c,d)]</c> if <c>cyclic == false</c></li>
 		/// <li><c>[(a,b),(b,c),(c,d),(d,a)]</c> if <c>cyclic == true</c></li>
 		/// </ul></returns>
-		public static IEnumerable<(T a, T b)> Pairs<T>( this IEnumerable<T> items, bool cyclic ) {
-			bool hasFoundFirst = false;
+		public static IEnumerable<(T a, T b)> Pairs<T>( this IEnumerable<T> items, bool cyclic = false ) {
+			if( items == null )
+				throw new NullReferenceException();
 			T first = default;
-			T prev = default;
+			T latest = default;
+			bool foundFirst = false;
+			bool foundMoreThanOne = false;
 			foreach( T item in items ) {
-				if( hasFoundFirst == false ) {
-					hasFoundFirst = true;
+				T prev = latest;
+				latest = item;
+				if( foundFirst == false ) {
+					foundFirst = true;
 					first = item;
 				} else {
-					yield return ( prev, item );
+					foundMoreThanOne = true;
+					yield return ( prev, latest );
 				}
-				prev = item;
 			}
-			if( cyclic && hasFoundFirst )
-				yield return ( prev, first );
+			if( foundMoreThanOne && cyclic )
+				yield return ( latest, first );
 		}
 
 		/// <summary>A shorthand for selecting the out parameters of bool functions returning true</summary>

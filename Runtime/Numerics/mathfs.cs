@@ -103,7 +103,6 @@ namespace Freya {
 
 		// UNSORTED:
 		public static Rect expandFromCenter( this Rect r, float expansionPerSide ) {
-			rat2 g = default;
 			r.xMin -= expansionPerSide;
 			r.yMin -= expansionPerSide;
 			r.xMax += expansionPerSide;
