@@ -35,6 +35,12 @@ namespace Freya {
 			new(0, 0, 0, 1)
 		};
 
+		/// <summary>Angle in radians</summary>
+		public static quatUnit AxisAngle( Axis axis, float angle ) {
+			math.sincos( angle / 2, out float s, out float c );
+			return new quatUnit( 0, 0, 0, s ) { [(int)axis] = c };
+		}
+
 		/// <summary>Angle in radians. Assumes axis is already normalized</summary>
 		public static quatUnit AxisAngle( float3 axis, float angle ) => exp( axis.x * ( angle / 2 ), axis.y * ( angle / 2 ), axis.z * ( angle / 2 ) );
 
