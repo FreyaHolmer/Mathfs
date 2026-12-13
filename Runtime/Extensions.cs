@@ -104,6 +104,9 @@ namespace Freya {
 		/// <summary>Sets Z to 0</summary>
 		[MethodImpl( INLINE )] public static Vector3 FlattenZ( this Vector3 v ) => new Vector3( v.x, v.y, 0f );
 
+		/// <summary>Sets the given axis to 0</summary>
+		[MethodImpl( INLINE )] public static float3 ZeroOutAxis( this float3 v, int axis ) => new Vector3( v.x, v.y, v.z ){[axis] = 0f};
+
 		#endregion
 
 		#region Vector directions & magnitudes
