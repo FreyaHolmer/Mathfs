@@ -240,6 +240,26 @@ namespace Freya {
 		public static rat2 projectToNormal( rat2 v, rat2 n ) => n * projectionTValue( v, n );
 		public static rat2 projectToNormal( rat2 v, int2 n ) => n * projectionTValue( v, n );
 
+		public static (rat2 along, rat2 across) decomposeAlong( this rat2 x, rat2 n ) {
+			rat2 along = projectToNormal( x, n );
+			return ( along, x - along );
+		}
+
+		public static (float2 along, float2 across) decomposeAlong( this float2 x, float2 n ) {
+			float2 along = projectToNormal( x, n );
+			return ( along, x - along );
+		}
+
+		public static (float3 along, float3 across) decomposeAlong( this float3 x, float3 n ) {
+			float3 along = projectToNormal( x, n );
+			return ( along, x - along );
+		}
+
+		public static (float4 along, float4 across) decomposeAlong( this float4 x, float4 n ) {
+			float4 along = projectToNormal( x, n );
+			return ( along, x - along );
+		}
+
 		public static rat2 projectToNormalPerp( rat2 v, rat2 n ) => n * projectionTValuePerp( v, n );
 
 		public static rat2 lerp( rat2 a, rat2 b, rat2 t ) => new(lerp( a.x, b.x, t.x ), lerp( a.y, b.y, t.y ));

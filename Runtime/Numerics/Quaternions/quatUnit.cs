@@ -96,6 +96,7 @@ namespace Freya {
 		public readonly quatPure Ln( out float theta ) => quat.ln( this, out theta );
 		public readonly quatUnit pow( float t ) => quat.pow( this, t );
 		public readonly float3 Rotate( float3 v ) => quat.rotate( this, v );
+		public readonly float3 ToRotationVector => quat.ToRotationVector( this );
 
 		/// <summary>Rotates 180° around the extrinsic pre-rotation X axis, sometimes this is interpreted as a world space rotation, as opposed to rotating around its own axes</summary>
 		[MethodImpl( MethodImplOptions.AggressiveInlining )] public readonly quatUnit rotate180AroundExtrX() => new(w, -z, y, -x);
@@ -149,6 +150,11 @@ namespace Freya {
 		public static quat operator *( quatPure q, quatUnit p ) => new(q.Im * p.w + quat.cross( q.Im, p.Im ), -quat.dot( q.Im, p.Im ));
 
 		public readonly override string ToString() => $"({x:0.00}, {y:0.00}, {z:0.00}, {w:0.00})";
+
+		public readonly string ToStringRotationVector() {
+			float3 v = ToRotationVector;
+			return $"({v.x:0.00}, {v.y:0.00}, {v.z:0.00})";
+		}
 
 	}
 

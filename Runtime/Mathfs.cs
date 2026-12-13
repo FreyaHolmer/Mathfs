@@ -677,6 +677,9 @@ namespace Freya {
 		/// <summary>Modulo, but, behaves the way you want with negative values, for stuff like array[(n+1)%length] etc.</summary>
 		[MethodImpl( INLINE )] public static int Mod( int value, int length ) => value >= 0 ? value % length : ( value % length + length ) % length;
 
+		/// <summary>Modulo, but, behaves the way you want with negative values, for stuff like array[(n+1)%length] etc.</summary>
+		[MethodImpl( INLINE )] public static float Mod( float value, float length ) => value >= 0 ? value % length : ( value % length + length ) % length;
+
 		/// <summary>Repeats a value within a range, going back and forth</summary>
 		[MethodImpl( INLINE )] public static float PingPong( float t, float length ) => length - Abs( Repeat( t, length * 2f ) - length );
 
@@ -1376,6 +1379,9 @@ namespace Freya {
 				delta -= TAU;
 			return aRad + delta * Clamp01( t );
 		}
+
+		/// <summary>Returns the shortest angle between the two input angles, in radians</summary>
+		[MethodImpl( INLINE )] public static float WrapAngleToPlusMinus180( float x ) => Mod( x - 180f, 360 ) - 180f;
 
 		/// <summary>Returns the shortest angle between the two input angles, in radians</summary>
 		[MethodImpl( INLINE )] public static float DeltaAngle( float a, float b ) => ( b - a + PI ).Repeat( TAU ) - PI;
