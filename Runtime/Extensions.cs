@@ -62,6 +62,7 @@ namespace Freya {
 			q.ToAngleAxis( out float angDeg, out Vector3 axis );
 			return axis * ( angDeg * Mathf.Deg2Rad );
 		}
+
 		/// <summary>The unsigned angle this quaternion rotates by</summary>
 		[MethodImpl( INLINE )] public static float UnsignedAngle( this Quaternion q ) => 2 * MathF.Acos( q.w.ClampNeg1to1() );
 
@@ -111,7 +112,7 @@ namespace Freya {
 		[MethodImpl( INLINE )] public static Vector3 FlattenZ( this Vector3 v ) => new Vector3( v.x, v.y, 0f );
 
 		/// <summary>Sets the given axis to 0</summary>
-		[MethodImpl( INLINE )] public static float3 ZeroOutAxis( this float3 v, int axis ) => new Vector3( v.x, v.y, v.z ){[axis] = 0f};
+		[MethodImpl( INLINE )] public static float3 ZeroOutAxis( this float3 v, int axis ) => new Vector3( v.x, v.y, v.z ) { [axis] = 0f };
 
 		#endregion
 
@@ -630,6 +631,7 @@ namespace Freya {
 				Mathfs.Lerp( r.xMin, r.xMax, tPos.x ),
 				Mathfs.Lerp( r.yMin, r.yMax, tPos.y )
 			);
+
 		/// <summary>Given a position within this rectangle, returns its normalized position from 0 to 1</summary>
 		/// <param name="r">The rectangle to use</param>
 		/// <param name="pos">a position within the rectangle</param>
