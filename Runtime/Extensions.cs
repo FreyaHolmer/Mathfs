@@ -624,6 +624,14 @@ namespace Freya {
 				Mathfs.Lerp( r.xMin, r.xMax, tPos.x ),
 				Mathfs.Lerp( r.yMin, r.yMax, tPos.y )
 			);
+		/// <summary>Given a position within this rectangle, returns its normalized position from 0 to 1</summary>
+		/// <param name="r">The rectangle to use</param>
+		/// <param name="pos">a position within the rectangle</param>
+		public static float2 InverseLerp( this Rect r, float2 pos ) =>
+			new(
+				Mathfs.InverseLerp( r.xMin, r.xMax, pos.x ),
+				Mathfs.InverseLerp( r.yMin, r.yMax, pos.y )
+			);
 
 		/// <summary>The x axis range of this rectangle</summary>
 		/// <param name="rect">The rectangle to get the x range of</param>
