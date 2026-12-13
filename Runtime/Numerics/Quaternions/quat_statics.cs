@@ -214,6 +214,23 @@ namespace Freya {
 		public static quatUnit RandomRotation => ( mathfs.randomSign() * (quat)UnityEngine.Random.rotationUniform ).ToUnitQuat( normalize: false );
 		public static quatUnit RandomRotationUpright => ( mathfs.randomSign() * (quat)quaternion.LookRotationSafe( UnityEngine.Random.onUnitSphere, new float3( 0, 1, 0 ) ) ).ToUnitQuat( normalize: false );
 
+		/// <summary>Decomposes the quaternion into a yaw and pitch quaternion such that <c>q = yaw * pitch</c></summary>
+		public static void decomposeYawPitch( quatUnit q, out quatUnit yaw, out quatUnit pitch ) {
+			float3 qAbs = q.xyz.abs();
+			if( Mathf.Approximately( qAbs.csum(), 0 ) ) {
+				yaw = pitch = quat.identity;
+			} else if( Mathf.Approximately( qAbs.x + qAbs.y, 0 ) ) {
+				// upside down looking forward
+				yaw = new quatUnit( 0, -1, 0, 0 );
+				pitch = new quatUnit( -1, 0, 0, 0 );
+			} else if( qAbs.y > qAbs.x ) {
+				yaw = new quatUnit( math.normalize( new float4( 0, q.y, 0, q.w ) ) );
+				pitch = yaw.Conj * q; // cancel out the yaw extrinsically
+			} else {
+				pitch = new quatUnit( math.normalize( new float4( q.x, 0, 0, q.w ) ) );
+				yaw = q * ( pitch.Conj ); // cancel out the pitch intrinsically
+			}
+		}
 
 		/// <summary>Removes "roll" with the shortest possible rotation, by flattening the X axis to the extrinsic Y plane</summary>
 		public static quatUnit FlattenXtoYPlane( quatUnit q ) {
