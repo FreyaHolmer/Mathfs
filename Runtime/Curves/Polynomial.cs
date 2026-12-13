@@ -4,6 +4,8 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Text;
 using Unity.Mathematics;
+using UnityEngine;
+using UnityEngine.Assertions;
 using UnityEngine.Serialization;
 
 namespace Freya {
@@ -231,6 +233,15 @@ namespace Freya {
 			return new Polynomial( c0, c1, c2, c3 );
 		}
 
+		public static Polynomial Hermite( float x0, float x1, float y0, float y1, float v0, float v1 ) {
+			float2 d = new float2( x1 - x0, y1 - y0 );
+			float m = d.y / d.x;
+			float c3 = ( v0 + v1 - 2 * m ) / ( d.x * d.x );
+			float c2 = ( 3 * m - 2 * v0 - v1 ) / d.x - 3 * x0 * c3;
+			float c1 = v0 - 3 * x0 * x0 * c3 - 2 * x0 * c2;
+			float c0 = y0 - x0 * x0 * x0 * c3 - x0 * x0 * c2 - x0 * c1;
+			return new Polynomial( c0, c1, c2, c3 );
+		}
 
 		/// <summary>Splits the 0-1 range into two distinct polynomials at the given parameter value u, where both new curves cover the same total range with their individual 0-1 ranges</summary>
 		/// <param name="u">The parameter value to split at</param>
@@ -398,6 +409,43 @@ namespace Freya {
 		}
 
 		public string ToStringCoefficients() => $"({c0},{c1},{c2},{c3})";
+
+		public float NumericRootSolveMonotone( float equals, float2 p0, float2 p1 ) {
+			Polynomial p = this;
+			p.c0 -= equals;
+			p0.y -= equals;
+			p1.y -= equals;
+			if( Mathf.Approximately( p0.y, 0 ) )
+				return p0.x;
+			if( Mathf.Approximately( p1.y, 0 ) )
+				return p1.x;
+			Assert.IsTrue( p0.y < 0 && p1.y > 0 );
+			Assert.IsTrue( p0.x < p1.x );
+			int prevSign = 0;
+			for( int i = 0; i < 20; i++ ) {
+				float mx = ( p1.y * p0.x - p0.y * p1.x ) / ( p1.y - p0.y );
+				float my = p.Eval( mx );
+				if( Mathf.Approximately( my, 0 ) )
+					return mx;
+				int sign = my < 0 ? -1 : 1;
+				float2 m = new float2( mx, my );
+				bool sameSign = prevSign == sign;
+				if( m.y < 0 ) {
+					p0 = m;
+					if( sameSign ) {
+						p1.y /= 2;
+					}
+				} else {
+					p1 = m;
+					if( sameSign ) {
+						p0.y /= 2;
+					}
+				}
+				prevSign = sign;
+			}
+
+			return ( p1.y * p0.x - p0.y * p1.x ) / ( p1.y - p0.y );
+		}
 
 	}
 
