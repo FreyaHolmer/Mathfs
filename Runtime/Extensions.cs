@@ -79,6 +79,9 @@ namespace Freya {
 		/// <summary>Returns X and Z as a Vector2, equivalent to <c>new Vector2(v.x,v.z)</c></summary>
 		[MethodImpl( INLINE )] public static Vector2 XZ( this Vector3 v ) => new(v.x, v.z);
 
+		/// <summary>Returns Z and X as a Vector2, equivalent to <c>new Vector2(v.z,v.x)</c></summary>
+		[MethodImpl( INLINE )] public static Vector2 ZX( this Vector3 v ) => new(v.z, v.x);
+
 		/// <summary>Returns this vector as a Vector3, slotting X into X, and Y into Z, and the input value y into Y.
 		/// Equivalent to <c>new Vector3(v.x,y,v.y)</c></summary>
 		[MethodImpl( INLINE )] public static Vector3 XZtoXYZ( this Vector2 v, float y = 0 ) => new Vector3( v.x, y, v.y );
