@@ -108,6 +108,7 @@ namespace Freya {
 		public rat2 max( rat2 other ) => new(x.max( other.x ), y.max( other.y ));
 		public rat2 min( rat2 other ) => new(x.min( other.x ), y.min( other.y ));
 		public int2 sign => new(x.sign, y.sign);
+		public int2 signSafe => new(x.signSafe, y.signSafe);
 		public int2 round( RoundingDirection rounding = RoundingDirection.ToEven ) => new(x.round( rounding ), y.round( rounding ));
 		public int2 floorToward0 => new(x.floorToward0, y.floorToward0);
 		public int2 ceilAwayFrom0 => new(x.ceilAwayFrom0, y.ceilAwayFrom0);

@@ -25,6 +25,7 @@ namespace Freya {
 		public bool isZero => h == 0;
 		public bool isOrthogonal => true;
 		public int sign => Math.Sign( h );
+		public int signSafe => h < 0 ? -1 : 1;
 		public inth abs => new() { h = Math.Abs( h ) };
 		public inth max( inth other ) => this > other ? this : other;
 		public inth min( inth other ) => this < other ? this : other;

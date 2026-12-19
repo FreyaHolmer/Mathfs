@@ -102,6 +102,7 @@ namespace Freya {
 		public rat min( rat other ) => this < other ? this : other;
 		public rat to( rat target ) => target - this;
 		public int sign => MathF.Sign( n );
+		public int signSafe => n < 0 ? -1 : 1;
 		public int round( RoundingDirection rounding = RoundingDirection.ToEven ) => ( n < 0 == d < 0 ? ( n + d / 2 ) / d : ( n - d / 2 ) / d ); // todo: work out which rounding method this is
 		public int floorToward0 => n < 0 ? ceil : floor;
 		public int ceilAwayFrom0 => n < 0 ? floor : ceil;

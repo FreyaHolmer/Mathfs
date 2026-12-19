@@ -242,6 +242,10 @@ namespace Freya {
 					if( info.source == TypeSource.UnityMath && info.numType is NumType.Float32 or NumType.Double64 )
 						return $"(int{info.dims})math.sign({{0}})"; // floats/doubles 
 					return info.NewFromComps( ( i, c ) => $"{{0}}.{c}.sign()" );
+				} else if( member == nameof(ISignedNumber<object>.signSafe) ) {
+					if( info.source == TypeSource.CsNative )
+						return "{0} < 0 ? -1 : 1";
+					return info.NewFromComps( ( i, c ) => $"signSafe({{0}}.{c})" );
 				}
 			} else if( iTypeDef == typeof(IVec2<,,,,,,>) ) {
 				if( member == nameof(IVec2<object, object, object, object, object, object, object>.rot90) ) {

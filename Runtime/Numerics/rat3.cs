@@ -79,6 +79,7 @@ namespace Freya {
 		public int3 floor => throw new NotImplementedException();
 		public int3 ceil => throw new NotImplementedException();
 		public int3 sign => throw new NotImplementedException();
+		public int3 signSafe => throw new NotImplementedException();
 
 		public rat dot( int3 other ) => throw new NotImplementedException();
 

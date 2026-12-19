@@ -52,16 +52,6 @@ namespace Freya {
 			return 2;
 		}
 
-		// todo: codegen freya pls
-		/// <summary>Always -1 or 1. Returns 1 if x is 0 or NaN</summary>
-		public static int safeSign( this float x ) => x < 0 ? -1 : 1;
-
-		/// <inheritdoc cref="safeSign(float)" />
-		public static int safeSign( this double x ) => x < 0 ? -1 : 1;
-
-		/// <inheritdoc cref="safeSign(float)" />
-		public static int safeSign( this int x ) => x < 0 ? -1 : 1;
-
 		public static int randomSign() => UnityEngine.Random.value <= 0.5f ? -1 : 1;
 
 		const double ANGLE_EPSILON_UNIT_PROJ = 1.0 / ( 1 << 12 );
@@ -87,7 +77,7 @@ namespace Freya {
 		/// <summary>Snaps to the nearest orthogonal axis. Note: might point along negative axes</summary>
 		public static float3 nearestOrthoAxis( this float3 v ) {
 			int i = math.abs( v ).cmaxIndex();
-			return new float3 { [i] = v[i].safeSign() };
+			return new float3 { [i] = v[i].signSafe() };
 		}
 
 		/// <summary>Returns an arbitrary perpendicular direction of the given unit vector</summary>

@@ -8,7 +8,7 @@ namespace Freya {
 	[Serializable] public struct rat4 : IEquatable<rat4>,
 		IVec2<rat4, rat, rat, rat, rat4, rat, rat4>,
 		IRationalVec<rat4, rat, int4> {
-		
+
 		[SerializeField] public rat x;
 		[SerializeField] public rat y;
 		[SerializeField] public rat z;
@@ -78,15 +78,17 @@ namespace Freya {
 		public int4 floor => throw new NotImplementedException();
 		public int4 ceil => throw new NotImplementedException();
 		public int4 sign => throw new NotImplementedException();
+		public int4 signSafe => throw new NotImplementedException();
 
 		public rat dot( int4 other ) => throw new NotImplementedException();
 
 		public int4 N => throw new NotImplementedException();
 		public int4 D => throw new NotImplementedException();
-		
+
 		public static implicit operator rat4( int4 n ) => throw new NotImplementedException();
 		public static rat4 operator -( rat4 a, rat4 b ) => throw new NotImplementedException();
 		public static rat4 operator -( rat4 a, int4 b ) => throw new NotImplementedException();
+
 		public static rat4 operator -( int4 a, rat4 b ) => throw new NotImplementedException();
 		// public static rat4 operator -( rat4 a, Vector4Int b ) => throw new NotImplementedException();
 		// public static rat4 operator -( Vector4Int a, rat4 b ) => throw new NotImplementedException();
