@@ -149,6 +149,17 @@ namespace Freya {
 		public static double operator *( double a, rat b ) => ( b.n * a ) / b.d;
 		public static rat2 operator *( int2 a, rat b ) => new(a.x * b, a.y * b);
 		public static rat2 operator *( rat a, int2 b ) => new(a * b.x, a * b.y);
+		public static rat3 operator *( int3 a, rat b ) => new(a.x * b, a.y * b, a.z * b);
+		public static rat3 operator *( rat a, int3 b ) => new(a * b.x, a * b.y, a * b.z);
+		public static rat4 operator *( int4 a, rat b ) => new(a.x * b, a.y * b, a.z * b, a.w * b);
+		public static rat4 operator *( rat a, int4 b ) => new(a * b.x, a * b.y, a * b.z, a * b.w);
+		
+		public static rat2 operator *( Vector2Int a, rat b ) => new(a.x * b, a.y * b);
+		public static rat2 operator *( rat a, Vector2Int b ) => new(a * b.x, a * b.y);
+		public static rat3 operator *( Vector3Int a, rat b ) => new(a.x * b, a.y * b, a.z * b);
+		public static rat3 operator *( rat a, Vector3Int b ) => new(a * b.x, a * b.y, a * b.z);
+		// public static rat4 operator *( Vector4Int a, rat b ) => new(a.x * b, a.y * b);
+		// public static rat4 operator *( rat a, Vector4Int b ) => new(a * b.x, a * b.y);
 
 		// additional division operations
 		public static rat operator /( rat a, int b ) => checked( new(a.n, a.d * b) );

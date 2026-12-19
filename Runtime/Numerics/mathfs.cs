@@ -225,42 +225,6 @@ namespace Freya {
 		}
 
 		// todo: codegen pls
-		public static float projectionTValue( float2 v, float2 n ) => math.dot( v, n ) / math.dot( n, n );
-		public static float projectionTValue( float3 v, float3 n ) => math.dot( v, n ) / math.dot( n, n );
-		public static float projectionTValue( float4 v, float4 n ) => math.dot( v, n ) / math.dot( n, n );
-		public static rat projectionTValue( rat2 v, rat2 n ) => dot( v, n ) / dot( n, n );
-		public static rat projectionTValue( rat2 v, int2 n ) => dot( v, n ) / dot( n, n );
-
-		public static rat projectionTValuePerp( rat2 v, rat2 n ) => dot( v, v ) / dot( v, n );
-
-		public static float4 projectToNormal( float4 v, float4 n ) => n * projectionTValue( v, n );
-		public static float3 projectToNormal( float3 v, float3 n ) => n * projectionTValue( v, n );
-		public static float2 projectToNormal( float2 v, float2 n ) => n * projectionTValue( v, n );
-		public static rat2 projectToNormal( rat2 v, rat2 n ) => n * projectionTValue( v, n );
-		public static rat2 projectToNormal( rat2 v, int2 n ) => n * projectionTValue( v, n );
-
-		public static (rat2 along, rat2 across) decomposeAlong( this rat2 x, rat2 n ) {
-			rat2 along = projectToNormal( x, n );
-			return ( along, x - along );
-		}
-
-		public static (float2 along, float2 across) decomposeAlong( this float2 x, float2 n ) {
-			float2 along = projectToNormal( x, n );
-			return ( along, x - along );
-		}
-
-		public static (float3 along, float3 across) decomposeAlong( this float3 x, float3 n ) {
-			float3 along = projectToNormal( x, n );
-			return ( along, x - along );
-		}
-
-		public static (float4 along, float4 across) decomposeAlong( this float4 x, float4 n ) {
-			float4 along = projectToNormal( x, n );
-			return ( along, x - along );
-		}
-
-		public static rat2 projectToNormalPerp( rat2 v, rat2 n ) => n * projectionTValuePerp( v, n );
-
 		public static rat2 lerp( rat2 a, rat2 b, rat2 t ) => new(lerp( a.x, b.x, t.x ), lerp( a.y, b.y, t.y ));
 		public static rat2 lerp( rat2 a, rat2 b, rat t ) => a + t * ( b - a );
 		public static rat lerp( rat a, rat b, rat t ) => a + t * ( b - a );

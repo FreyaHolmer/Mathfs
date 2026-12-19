@@ -119,16 +119,14 @@ namespace Freya {
 					break;
 				case 2:
 					Type W2 = D; // wedge product result type
-					Type ProjSc2 = info.ScalarProjectionType;
-					interfaces.UnionWith( InterfacesOf( typeof(IVec2<,,,,,>).MakeGenericType( V, C, D, W2, M, ProjSc2 ) ) );
+					interfaces.UnionWith( InterfacesOf( typeof(IVec2<,,,,,,>).MakeGenericType( V, C, D, W2, M, info.ProjSc, info.ProjVec ) ) );
 					break;
 				case 3:
 					Type W3 = V; // wedge product result type
-					Type ProjSc3 = info.ScalarProjectionType;
-					interfaces.UnionWith( InterfacesOf( typeof(IVec3<,,,>).MakeGenericType( V, C, D, W3 ) ) );
+					interfaces.UnionWith( InterfacesOf( typeof(IVec3<,,,,,>).MakeGenericType( V, C, D, W3, info.ProjSc, info.ProjVec ) ) );
 					break;
 				case 4:
-					interfaces.UnionWith( InterfacesOf( typeof(IVec4<,,>).MakeGenericType( V, C, D ) ) );
+					interfaces.UnionWith( InterfacesOf( typeof(IVec4<,,,,>).MakeGenericType( V, C, D, info.ProjSc, info.ProjVec ) ) );
 					break;
 			}
 
@@ -233,12 +231,12 @@ namespace Freya {
 						return $"(int{info.dims})math.sign({{0}})"; // floats/doubles 
 					return info.NewFromComps( ( i, c ) => $"{{0}}.{c}.sign()" );
 				}
-			} else if( iTypeDef == typeof(IVec2<,,,,,>) ) {
-				if( member == nameof(IVec2<object, object, object, object, object, object>.rot90) ) {
+			} else if( iTypeDef == typeof(IVec2<,,,,,,>) ) {
+				if( member == nameof(IVec2<object, object, object, object, object, object, object>.rot90) ) {
 					return "new(-{0}.y,{0}.x)";
-				} else if( member == nameof(IVec2<object, object, object, object, object, object>.rotNeg90) ) {
+				} else if( member == nameof(IVec2<object, object, object, object, object, object, object>.rotNeg90) ) {
 					return "new({0}.y,-{0}.x)";
-				} else if( member == nameof(IVec2<object, object, object, object, object, object>.rot180) ) {
+				} else if( member == nameof(IVec2<object, object, object, object, object, object, object>.rot180) ) {
 					return "new(-{0}.x,-{0}.y)";
 				}
 			} else if( iTypeDef == typeof(IRoundable<>) ) {
@@ -313,9 +311,19 @@ namespace Freya {
 					nameof(IQuadrant2D.signedQuadrant) => $"mathfs.{nameof(mathfs.quadrantToSignedQuadrant)}({{0}}{rounding}.quadrant())",
 					_                                  => throw new NotImplementedException()
 				};
-			} else if( iTypeDef == typeof(IVecProjections<,>) ) {
+			} else if( iTypeDef == typeof(IVecProjections<,,>) ) {
+				const string projectAlongT = nameof(IVecProjections<object, object, object>.projectAlongT);
+				const string projectAlong = nameof(IVecProjections<object, object, object>.projectAlong);
+				const string projectAlongPerpT = nameof(IVecProjections<object, object, object>.projectAlongPerpT);
+				const string projectAlongPerp = nameof(IVecProjections<object, object, object>.projectAlongPerp);
+				const string decomposeAlong = nameof(IVecProjections<object, object, object>.decomposeAlong);
 				switch( member ) {
-					case nameof(IVecProjections<object, object>.projTValue): return "{0}.dot({1})/{1}.dot({1})";
+					case projectAlongT:     return "dot({0},{1})/dot({1},{1})";
+					case projectAlong:      return $"{{1}}*{projectAlongT}({{0}},{{1}})";
+					case projectAlongPerpT: return "dot({0},{0})/dot({0},{1})";
+					case projectAlongPerp:  return $"{{1}}*{projectAlongPerpT}({{0}},{{1}})";
+					// todo: maybe use info.ProjVec instead of var?
+					case decomposeAlong:    return $"var along = {projectAlong}({{0}},{{1}});\nreturn (along,{{0}}-along);";
 				}
 			}
 

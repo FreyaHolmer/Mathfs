@@ -10,10 +10,8 @@ namespace Freya {
 
 	/// <summary>A 2D vector with rational components (ℚ² instead of ℝ²)</summary>
 	[Serializable] public struct rat2 : IEquatable<rat2>,
-		IVec2<rat2, rat, rat, rat, rat2, rat>,
-		ISignedNumber<int2>,
-		IDotProduct<int2, rat>,
-		IRoundable<int2> {
+		IVec2<rat2, rat, rat, rat, rat2, rat, rat2>,
+		IRationalVec<rat2, rat, int2> {
 		[SerializeField] public rat x;
 		[SerializeField] public rat y;
 		public rat this[ int i ] => i switch { 0 => x, 1 => y, _ => throw new IndexOutOfRangeException( i.ToString() ) };
@@ -27,9 +25,7 @@ namespace Freya {
 		public static readonly rat2 zero = new(rat.zero, rat.zero);
 		public static readonly rat2 half = new(rat.half, rat.half);
 		public static readonly rat2 one = new(rat.one, rat.one);
-		/// <summary>The numerator, as an int2 vector</summary>
 		public int2 N => new(x.n, y.n);
-		/// <summary>The denominator, as an int2 vector</summary>
 		public int2 D => new(x.d, y.d);
 		public rat2( rat x, rat y ) => ( this.x, this.y ) = ( x, y );
 		public rat2( int2 v ) => ( this.x, this.y ) = ( v.x, v.y );
@@ -59,7 +55,10 @@ namespace Freya {
 		public rat2 complexMul( rat2 other ) => new(x * other.x - y * other.y, x * other.y + y * other.x);
 		public rat2 complexConj => new(x, -y);
 		public int pointSideOfPlane( rat2 planePos, rat2 planeNormal ) => ( this - planePos ).dot( planeNormal ).sign;
-		public rat projTValue( rat2 n ) => this.dot( n ) / n.dot( n );
+		public rat projectAlongT( rat2 n ) => this.dot( n ) / n.dot( n );
+		public rat2 projectAlong( rat2 n ) => n * this.projectAlongT( n );
+		public rat projectAlongPerpT( rat2 n ) => this.dot( this ) / this.dot( n );
+		public rat2 projectAlongPerp( rat2 n ) => n * this.projectAlongPerpT( n );
 
 		public rat2 normalizedTaxicab => this / magTaxicab;
 
@@ -90,7 +89,7 @@ namespace Freya {
 				int2 s = m.rot90();
 				if( isOrthogonal )
 					s *= wedge( m ).sign;
-				return ( m, s, projectionTValue( this, m ), projectionTValue( this, s ) );
+				return ( m, s, mathfs.projectAlongT( this, m ), mathfs.projectAlongT( this, s ) );
 			}
 		}
 		public rat2 rot90 => new(-y, x);
@@ -115,6 +114,11 @@ namespace Freya {
 		public int2 floor => new(x.floor, y.floor);
 		public int2 ceil => new(x.ceil, y.ceil);
 
+		public (rat2 along, rat2 across) decomposeAlong( rat2 n ) {
+			var along = this.projectAlong( n );
+			return ( along, this - along );
+		}
+
 		public bool TryCastToIntHalf2( out inth2 ih ) {
 			if( x.TryCastToIntHalf( out inth ihx ) && y.TryCastToIntHalf( out inth ihy ) ) {
 				ih = new inth2( ihx, ihy );
@@ -131,8 +135,8 @@ namespace Freya {
 
 		public static rat LineIntersectionTValueAlongA( rat2 aOrigin, rat2 aDir, rat2 bOrigin, rat2 bDir ) {
 			rat2 beta = bDir.rot90;
-			rat2 c = projectToNormal( bOrigin - aOrigin, beta );
-			return projectionTValuePerp( c, aDir );
+			rat2 c = mathfs.projectAlong( bOrigin - aOrigin, beta );
+			return mathfs.projectAlongPerpT( c, aDir );
 		}
 
 		public static rat2 IntersectLines( rat2 aOrigin, rat2 aDir, rat2 bOrigin, rat2 bDir ) {
@@ -142,7 +146,7 @@ namespace Freya {
 			return aOrigin + aDir * t;
 			// bOrigin -= aOrigin;
 			// Rational2 beta = bDir.rot90;
-			// Rational2 c = projectToNormal( bOrigin, beta );
+			// Rational2 c = projectAlong( bOrigin, beta );
 			// Rational2 I = projectToNormalPerp( c, aDir );
 			// return I + aOrigin;
 		}
@@ -170,6 +174,8 @@ namespace Freya {
 		public static rat2 operator -( rat2 a, rat2 b ) => new(a.x - b.x, a.y - b.y);
 		public static rat2 operator -( rat2 a, int2 b ) => new(a.x - b.x, a.y - b.y);
 		public static rat2 operator -( int2 a, rat2 b ) => new(a.x - b.x, a.y - b.y);
+		public static rat2 operator -( rat2 a, Vector2Int b ) => new(a.x - b.x, a.y - b.y);
+		public static rat2 operator -( Vector2Int a, rat2 b ) => new(a.x - b.x, a.y - b.y);
 
 		// multiplication
 		// public static Rational2 operator *( Rational2 a, Rational2 b ) => new(a.x * b.x, a.y * b.y);

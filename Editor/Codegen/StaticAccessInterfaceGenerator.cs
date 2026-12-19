@@ -126,8 +126,11 @@ namespace Freya {
 					body = $"{paramName}.{memName}{paramsInvoc}";
 				}
 
+				// expression body or brackets, depending on whether there's multiple lines
+				string definition = FormatBodyAsDefinition( body );
+
 				specifics.Add( CodeGenerator.GetInheritdocString( $"{INameInheritDoc}.{memName}" ) );
-				specifics.Add( $"public static {retTypeName} {memName}({param0prefix}{vTypeName} {paramName}) => {body};" );
+				specifics.Add( $"public static {retTypeName} {memName}({param0prefix}{vTypeName} {paramName}) {definition}" );
 			}
 
 			// Specific METHODS
@@ -135,6 +138,8 @@ namespace Freya {
 				CreateStaticAccessForMethod( meth, isGenericDef: false, vType, typeImpl );
 			}
 		}
+
+		string FormatBodyAsDefinition( string bodyRaw ) => bodyRaw.Contains( '\n' ) ? $"{{{bodyRaw.Replace( '\n', ' ' )}}}" : $"=> {bodyRaw};";
 
 		void CreateStaticAccessForMethod( MethodInfo meth, bool isGenericDef, Type numTypeSelf = null, Type iTypeImpl = null ) {
 			// binary means we want to name the two input parameters (a,b)
@@ -182,39 +187,29 @@ namespace Freya {
 				body = $"{selfParamName}.{memName}({paramsBody})";
 			List<string> targetList = isGenericDef ? generics : specifics;
 			targetList.Add( CodeGenerator.GetInheritdocString( $"{INameInheritDoc}.{memName}" ) );
-			targetList.Add( $"{access} {retType} {fName}({paramsDecl}){constraints} => {body};" );
+			targetList.Add( $"{access} {retType} {fName}({paramsDecl}){constraints} {FormatBodyAsDefinition( body )}" );
 		}
 
 		string NameOf( Type type, bool isGenericDef ) => type.Name; // isGenericDef ? type.Name : type.FullName;
 
 		string GetReturnTypeName( MethodInfo meth, bool isGenericDef ) {
+			return GetReturnTypeName( meth ); // meth.ReturnType.Name;
 			// if( meth.ReturnType.IsGenericParameter )
-			return meth.ReturnType.Name;
 			// return meth.ReturnType.FullName;
 		}
 
-		string GetReturnTypeName( PropertyInfo prop ) {
-			Type type = prop.PropertyType;
+		string GetReturnTypeName( PropertyInfo prop ) => GetReturnTypeName( prop.GetMethod );
+
+		string GetReturnTypeName( MethodInfo getMethod ) {
+			Type type = getMethod.ReturnType;
 			if( type.IsGenericType && type.GetGenericTypeDefinition() == typeof(ValueTuple<,>) ) {
 				// type.custom
 				Type[] args = type.GetGenericArguments();
-				TupleElementNamesAttribute attr = prop.GetMethod.ReturnParameter.GetCustomAttribute<TupleElementNamesAttribute>();
+				TupleElementNamesAttribute attr = getMethod.ReturnParameter.GetCustomAttribute<TupleElementNamesAttribute>();
 				return "(" + string.Join( ",", args.Zip( attr.TransformNames, ( pType, label ) => label != null ? $"{pType} {label}" : pType.Name ) ) + ")";
 			}
 
-			return prop.PropertyType.Name;
-
-			// Debug.Log( $"prop.PropertyType.FullName {prop.PropertyType.FullName}" );
-			// Debug.Log( $"prop.GetMethod.ReturnType.FullName {prop.GetMethod.ReturnType.FullName}" );
-			// if( prop.IsGenericMethod )
-			// 	Debug.Log( $"prop.GetMethod.GetGenericMethodDefinition().ReturnType {prop.GetMethod.GetGenericMethodDefinition().ReturnType}" );
-
-
-			// prop.GetMethod.gene
-
-			// if(prop.typ)
-
-			// return prop.GetMethod.IsGenericMethod ? prop.GetMethod.GetGenericMethodDefinition().ReturnType.FullName : type.FullName;
+			return type.Name;
 		}
 
 

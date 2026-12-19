@@ -84,7 +84,7 @@ namespace Freya {
 				_                => throw new IndexOutOfRangeException()
 			};
 
-		public Type ScalarProjectionType {
+		public Type ProjSc {
 			get {
 				if( IsAlwaysIntegerValue || IsRational || IsHalfInteger )
 					return typeof(rat);
@@ -93,7 +93,7 @@ namespace Freya {
 				throw new NotImplementedException();
 			}
 		}
-		public Type VectorProjectionType {
+		public Type ProjVec {
 			get {
 				if( IsAlwaysIntegerValue || IsRational || IsHalfInteger )
 					return GetTypeMatching( dims, typeof(rat) ); // integers and half-integers get type promoted to rational
@@ -197,8 +197,8 @@ namespace Freya {
 				switch( dims ) {
 					case 1: return typeof(rat);
 					case 2: return typeof(rat2);
-					// case 3: return typeof(rat3);
-					// case 4: return typeof(rat4);
+					case 3: return typeof(rat3);
+					case 4: return typeof(rat4);
 				}
 			throw new NotImplementedException( $"Missing implementation of a {dims}D {componentType.Name} vector" );
 		}
