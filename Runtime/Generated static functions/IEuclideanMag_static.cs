@@ -15,24 +15,24 @@ namespace Freya {
 		/// <inheritdoc cref="IEuclideanMag{S}.mag" />
 		public static Single mag(this Single v) => abs(v);
 		/// <inheritdoc cref="IEuclideanMag{S}.mag" />
-		public static Single mag(this float2 v) => mathfs.sqrt(mathfs.magSq(v));
+		public static Single mag(this float2 v) => sqrt(magSq(v));
 		/// <inheritdoc cref="IEuclideanMag{S}.mag" />
-		public static Single mag(this Vector2 v) => mathfs.sqrt(mathfs.magSq(v));
+		public static Single mag(this Vector2 v) => sqrt(magSq(v));
 		/// <inheritdoc cref="IEuclideanMag{S}.mag" />
-		public static Single mag(this float3 v) => mathfs.sqrt(mathfs.magSq(v));
+		public static Single mag(this float3 v) => sqrt(magSq(v));
 		/// <inheritdoc cref="IEuclideanMag{S}.mag" />
-		public static Single mag(this Vector3 v) => mathfs.sqrt(mathfs.magSq(v));
+		public static Single mag(this Vector3 v) => sqrt(magSq(v));
 		/// <inheritdoc cref="IEuclideanMag{S}.mag" />
-		public static Single mag(this float4 v) => mathfs.sqrt(mathfs.magSq(v));
+		public static Single mag(this float4 v) => sqrt(magSq(v));
 		/// <inheritdoc cref="IEuclideanMag{S}.mag" />
-		public static Single mag(this Vector4 v) => mathfs.sqrt(mathfs.magSq(v));
+		public static Single mag(this Vector4 v) => sqrt(magSq(v));
 		/// <inheritdoc cref="IEuclideanMag{S}.mag" />
 		public static Double mag(this Double v) => abs(v);
 		/// <inheritdoc cref="IEuclideanMag{S}.mag" />
-		public static Double mag(this double2 v) => mathfs.sqrt(mathfs.magSq(v));
+		public static Double mag(this double2 v) => sqrt(magSq(v));
 		/// <inheritdoc cref="IEuclideanMag{S}.mag" />
-		public static Double mag(this double3 v) => mathfs.sqrt(mathfs.magSq(v));
+		public static Double mag(this double3 v) => sqrt(magSq(v));
 		/// <inheritdoc cref="IEuclideanMag{S}.mag" />
-		public static Double mag(this double4 v) => mathfs.sqrt(mathfs.magSq(v));
+		public static Double mag(this double4 v) => sqrt(magSq(v));
 	}
 }
