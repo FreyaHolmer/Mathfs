@@ -10,7 +10,7 @@ namespace Freya {
 	[Serializable] public struct rat :
 		IComparable<rat>,
 		IEquatable<rat>,
-		INumber<rat>,
+		INumber<rat, rat>,
 		ISignedNumber<int>,
 		IRoundable<int> {
 		/// <summary>The numerator of this number. Note: Directly modifying this value will not reduce the fraction</summary>
@@ -153,10 +153,11 @@ namespace Freya {
 		public static rat3 operator *( rat a, int3 b ) => new(a * b.x, a * b.y, a * b.z);
 		public static rat4 operator *( int4 a, rat b ) => new(a.x * b, a.y * b, a.z * b, a.w * b);
 		public static rat4 operator *( rat a, int4 b ) => new(a * b.x, a * b.y, a * b.z, a * b.w);
-		
+
 		public static rat2 operator *( Vector2Int a, rat b ) => new(a.x * b, a.y * b);
 		public static rat2 operator *( rat a, Vector2Int b ) => new(a * b.x, a * b.y);
 		public static rat3 operator *( Vector3Int a, rat b ) => new(a.x * b, a.y * b, a.z * b);
+
 		public static rat3 operator *( rat a, Vector3Int b ) => new(a * b.x, a * b.y, a * b.z);
 		// public static rat4 operator *( Vector4Int a, rat b ) => new(a.x * b, a.y * b);
 		// public static rat4 operator *( rat a, Vector4Int b ) => new(a * b.x, a * b.y);
@@ -183,7 +184,7 @@ namespace Freya {
 		public override bool Equals( object obj ) => obj is rat other && Equals( other );
 		public override int GetHashCode() => HashCode.Combine( n, d );
 
-
+		public rat magSq => this * this;
 	}
 
 }

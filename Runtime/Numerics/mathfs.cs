@@ -231,14 +231,19 @@ namespace Freya {
 
 		public static rat inverseLerp( rat a, rat b, rat v ) => ( v - a ) / ( b - a );
 
-		[MethodImpl( INLINE )] public static float magSq( float x ) => x * x;
 		[MethodImpl( INLINE )] public static float magSq( float x, float y ) => x * x + y * y;
 		[MethodImpl( INLINE )] public static float magSq( float x, float y, float z ) => x * x + y * y + z * z;
 		[MethodImpl( INLINE )] public static float magSq( float x, float y, float z, float w ) => x * x + y * y + z * z + w * w;
-		[MethodImpl( INLINE )] public static float mag( float x ) => math.sqrt( magSq( x ) );
 		[MethodImpl( INLINE )] public static float mag( float x, float y ) => math.sqrt( magSq( x, y ) );
 		[MethodImpl( INLINE )] public static float mag( float x, float y, float z ) => math.sqrt( magSq( x, y, z ) );
 		[MethodImpl( INLINE )] public static float mag( float x, float y, float z, float w ) => math.sqrt( magSq( x, y, z, w ) );
+
+		// todo: maybe move all the passthroughs elsewhere?
+		/// <inheritdoc cref="math.sqrt(float)" />
+		[MethodImpl( INLINE )] public static float sqrt( float x ) => math.sqrt( x );
+
+		/// <inheritdoc cref="math.sqrt(double)" />
+		[MethodImpl( INLINE )] public static double sqrt( double x ) => math.sqrt( x );
 
 		/// <summary>Computes ln(sqrt(x)) by ln(x)/2</summary>
 		public static float logSqrt( float x ) => math.log( x ) / 2;

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -108,14 +109,15 @@ namespace Freya {
 			Type D = C; // dot product result type
 			Type M = V; // complex multiplication result type
 
-
 			interfaces.UnionWith( InterfacesOf( typeof(ISignedNumber<>).MakeGenericType( R ) ) );
 			if( info.numType is NumType.Double64 or NumType.Float32 or NumType.Half16 or NumType.Rational or NumType.IntHalf )
 				interfaces.UnionWith( InterfacesOf( typeof(IRoundable<>).MakeGenericType( R ) ) );
+			if( info.IsFloatingPoint || info.dims == 1 ) // only floating point for vector types, because rationals don't really have a predetermined float precision
+				interfaces.UnionWith( InterfacesOf( typeof(IEuclideanMag<>).MakeGenericType( C ) ) );
 
 			switch( info.dims ) {
 				case 1:
-					interfaces.UnionWith( InterfacesOf( typeof(INumber<>).MakeGenericType( V ) ) );
+					interfaces.UnionWith( InterfacesOf( typeof(INumber<,>).MakeGenericType( V, D ) ) );
 					break;
 				case 2:
 					Type W2 = D; // wedge product result type
@@ -180,12 +182,12 @@ namespace Freya {
 					string ceilOptionally = info.IsAlwaysIntegerValue ? "" : ".ceilAwayFrom0()";
 					return $"({value}{ceilOptionally}.abs() > 0).csum() <= 1";
 				}
-			} else if( iTypeDef == typeof(INumber<>) ) {
+			} else if( iTypeDef == typeof(INumber<,>) ) {
 				switch( member ) {
-					case nameof(INumber<object>.abs): return StandardMathOp( info, "math.abs({0})", "Math.Abs({0})", "abs()" );
-					case nameof(INumber<object>.min): return StandardMathOp( info, "math.min({0},{1})", "Math.Min({0},{1})", "min({0})" );
-					case nameof(INumber<object>.max): return StandardMathOp( info, "math.max({0},{1})", "Math.Max({0},{1})", "max({0})" );
-					case nameof(INumber<object>.to):  return "{1} - {0}"; // b - a
+					case nameof(INumber<object, object>.abs): return StandardMathOp( info, "math.abs({0})", "Math.Abs({0})", "abs()" );
+					case nameof(INumber<object, object>.min): return StandardMathOp( info, "math.min({0},{1})", "Math.Min({0},{1})", "min({0})" );
+					case nameof(INumber<object, object>.max): return StandardMathOp( info, "math.max({0},{1})", "Math.Max({0},{1})", "max({0})" );
+					case nameof(INumber<object, object>.to):  return "{1} - {0}"; // b - a
 				}
 			} else if( iTypeDef == typeof(IComplex<,>) ) {
 				switch( member ) {
@@ -216,12 +218,22 @@ namespace Freya {
 				}
 			} else if( iTypeDef == typeof(ISqrMag<>) ) {
 				switch( member ) {
-					case nameof(IDotProduct<object, object>.magSq):
+					case nameof(ISqrMag<object>.magSq):
 						// unity.mathematics does not implement dot() for the half type 
 						bool isNotHalf = info.ComponentType != typeof(half);
 						if( info.source == TypeSource.UnityMath && isNotHalf )
-							return "math.dot( {0}, {0} )";
+							return "math.dot({0},{0})";
+						if( info is { source: TypeSource.CsNative, dims: 1 } )
+							return "{0}*{0}";
 						return info.CompSum( ( i, c ) => $"{{0}}.{c}*{{0}}.{c}" );
+				}
+			} else if( iTypeDef == typeof(IEuclideanMag<>) ) {
+				switch( member ) {
+					case nameof(IEuclideanMag<object>.mag):
+						return info.dims switch {
+							1 => "abs({0})",
+							_ => "sqrt(magSq({0}))",
+						};
 				}
 			} else if( iTypeDef == typeof(ISignedNumber<>) ) {
 				if( member == nameof(ISignedNumber<object>.sign) ) {
@@ -318,11 +330,11 @@ namespace Freya {
 				const string projectAlongPerp = nameof(IVecProjections<object, object, object>.projectAlongPerp);
 				const string decomposeAlong = nameof(IVecProjections<object, object, object>.decomposeAlong);
 				switch( member ) {
+					// todo: maybe use info.ProjVec instead of var?
 					case projectAlongT:     return "dot({0},{1})/dot({1},{1})";
 					case projectAlong:      return $"{{1}}*{projectAlongT}({{0}},{{1}})";
 					case projectAlongPerpT: return "dot({0},{0})/dot({0},{1})";
 					case projectAlongPerp:  return $"{{1}}*{projectAlongPerpT}({{0}},{{1}})";
-					// todo: maybe use info.ProjVec instead of var?
 					case decomposeAlong:    return $"var along = {projectAlong}({{0}},{{1}});\nreturn (along,{{0}}-along);";
 				}
 			}

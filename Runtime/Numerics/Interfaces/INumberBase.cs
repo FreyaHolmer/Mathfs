@@ -20,7 +20,7 @@ namespace Freya {
 
 	}
 
-	public interface INumber<N> : INumberBase {
+	public interface INumber<N, D> : INumberBase, ISqrMag<D> {
 		/// <summary>Returns the absolute value of the number. Makes negative values positive</summary>
 		public N abs { get; }
 

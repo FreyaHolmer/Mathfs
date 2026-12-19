@@ -4,7 +4,7 @@ using Unity.Mathematics;
 
 namespace Freya {
 
-	public interface IVec<V, C, D> : INumber<V>, IDotProduct<V, D>, IVecComponents<C> {
+	public interface IVec<V, C, D> : INumber<V,D>, IDotProduct<V, D>, IVecComponents<C> {
 
 		/// <summary>The chebyshev magnitude of this vector.
 		/// In chebyshev distance, diagonal distances are treated the same as orthogonal distances.

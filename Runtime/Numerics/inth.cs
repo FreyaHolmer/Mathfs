@@ -11,7 +11,7 @@ namespace Freya {
 	[Serializable] public struct inth :
 		IComparable<inth>,
 		IEquatable<inth>,
-		INumber<inth>,
+		INumber<inth, rat>,
 		ISignedNumber<int>,
 		IHalfNumber<int>,
 		IRoundable<int> {
@@ -76,6 +76,7 @@ namespace Freya {
 		public static inth operator -( int a, inth b ) => new() { h = a * 2 - b.h };
 		public static inth operator *( inth a, int b ) => new() { h = a.h * b };
 		public static inth operator *( int a, inth b ) => new() { h = a * b.h };
+		public static rat operator *( inth a, inth b ) => new(a.h * b.h, 4);
 
 		// comparison operators
 		public static bool operator ==( inth a, inth b ) => a.CompareTo( b ) == 0;
@@ -90,6 +91,7 @@ namespace Freya {
 		public bool Equals( inth other ) => h == other.h;
 		public override bool Equals( object obj ) => obj is inth other && Equals( other );
 		public override int GetHashCode() => h.GetHashCode();
+		public rat magSq => this * this;
 	}
 
 }

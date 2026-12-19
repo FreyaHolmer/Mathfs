@@ -11,7 +11,6 @@ namespace Freya {
 	[Serializable] public struct inth2 :
 		IEquatable<inth2>,
 		IVec2<inth2, inth, rat, rat, rat2, rat, rat2>,
-		INumber<inth2>,
 		ISignedNumber<int2>,
 		IHalfNumber<int2>,
 		IRoundable<int2> {
