@@ -148,7 +148,6 @@ namespace Freya {
 			string param0prefix = addAsExtension ? "this " : "";
 			bool isBinaryOp = meth.CustomAttributes.Any( x => x.AttributeType == typeof(BinaryOpAttribute) );
 			string memName = meth.Name;
-			string access = "public static";
 			string retType = GetReturnTypeName( meth, isGenericDef );
 			string fName = isGenericDef ? $"{memName}<{GenericsDefWithSelfCsv}>" : memName;
 			string tSelf = isGenericDef ? TSelf : NameOf( numTypeSelf, isGenericDef );
@@ -187,7 +186,7 @@ namespace Freya {
 				body = $"{selfParamName}.{memName}({paramsBody})";
 			List<string> targetList = isGenericDef ? generics : specifics;
 			targetList.Add( CodeGenerator.GetInheritdocString( $"{INameInheritDoc}.{memName}" ) );
-			targetList.Add( $"{access} {retType} {fName}({paramsDecl}){constraints} {FormatBodyAsDefinition( body )}" );
+			targetList.Add( $"public static {retType} {fName}({paramsDecl}){constraints} {FormatBodyAsDefinition( body )}" );
 		}
 
 		string NameOf( Type type, bool isGenericDef ) => type.Name; // isGenericDef ? type.Name : type.FullName;

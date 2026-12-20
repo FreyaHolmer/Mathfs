@@ -13,6 +13,12 @@ namespace Freya {
 		public static string GetInheritdocString( string s ) => $"/// <inheritdoc cref=\"{s}\" />";
 
 		public void AppendLine( string s ) => content.Add( $"{new string( '\t', scope )}{s}" );
+
+		public void AppendCode( CodeGenerator code ) {
+			foreach( string s in code.content )
+				AppendLine( s );
+		}
+
 		public void Comment( string s ) => AppendLine( $"// {s}" );
 		public void Using( string s ) => AppendLine( $"using {s};" );
 		public void Summary( string s ) => AppendLine( $"/// <summary>{s}</summary>" );
