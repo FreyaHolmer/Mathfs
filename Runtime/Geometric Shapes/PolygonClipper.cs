@@ -108,7 +108,7 @@ namespace Freya {
 
 			void AddBack( int i ) {
 				states[i.Mod( states.Count )] = PointSideState.Handled;
-				points.Insert( 0, poly[i] );
+				points.Add( poly[i] );
 			}
 
 			void AddFront( int i ) {
@@ -132,7 +132,7 @@ namespace Freya {
 								points.Add( intPt );
 							} else {
 								tStart = tLine;
-								points.Insert( 0, intPt );
+								points.Add( intPt );
 							}
 
 							break;
@@ -147,6 +147,8 @@ namespace Freya {
 					else
 						AddBack( index );
 				}
+				if( dir == -1 )
+					points.Reverse();
 			}
 
 			return new PolygonSection( ( tStart, tEnd ), points );
